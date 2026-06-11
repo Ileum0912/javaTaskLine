@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LineTask - 리포트</title>
+    <link rel="stylesheet" href="global.css">
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="reports.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="dashboard">
+        <!-- 사이드바 -->
+        <aside class="sidebar">
+            <div class="brand" onclick="window.location.reload();" style="cursor: pointer;" title="새로고침">
+                <div class="logo">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path d="M2 17L12 22L22 17" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path d="M2 12L12 17L22 12" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <h1>LineTask</h1>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="index" class="nav-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    대시보드
+                </a>
+                <a href="projects" class="nav-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    프로젝트
+                </a>
+                <a href="pipelines" class="nav-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path
+                            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+                        </path>
+                    </svg>
+                    자동화 파이프라인
+                </a>
+                <a href="reports" class="nav-item active">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                        <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg>
+                    리포트
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="logout-btn" id="logout-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    로그아웃
+                </button>
+            </div>
+        </aside>
+
+        <!-- 메인 콘텐츠 영역 -->
+        <main class="main-content">
+            <!-- 헤더 -->
+            <header class="top-header">
+                <div class="header-search">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="text" placeholder="리포트 검색...">
+                </div>
+                <div class="header-actions">
+                    <button class="btn-primary">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        모두 다운로드
+                    </button>
+                    <button class="theme-toggle" id="theme-toggle" aria-label="다크 모드 전환">
+                        <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            style="display: none;">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                    </button>
+                    <div class="profile-pic" onclick="window.location.href='profile'" style="cursor: pointer;" title="내 정보">
+                        <img src="https://ui-avatars.com/api/?name=User&background=8b5cf6&color=fff" alt="User Profile">
+                    </div>
+                </div>
+            </header>
+
+            <div class="page-title">
+                <h2>성과 리포트</h2>
+                <div class="filter-group">
+                    <select class="custom-select">
+                        <option>이번 주</option>
+                        <option>지난 주</option>
+                        <option>이번 달</option>
+                        <option>올해</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <!-- 메인 차트: 생산성 추이 -->
+                <div class="glass-card chart-card full-width">
+                    <div class="chart-header">
+                        <h3>팀 생산성 추이</h3>
+                        <div class="chart-legend">
+                            <span class="legend-item"><span class="dot bg-primary"></span>완료된 태스크</span>
+                            <span class="legend-item"><span class="dot bg-accent"></span>진행 중</span>
+                        </div>
+                    </div>
+                    <div class="chart-area placeholder-chart-1">
+                        <div class="bar-chart">
+                            <div class="bar-group">
+                                <div class="bar bar-accent" style="height: 40%"></div>
+                                <div class="bar bar-primary" style="height: 60%"></div>
+                                <span>월</span>
+                            </div>
+                            <div class="bar-group">
+                                <div class="bar bar-accent" style="height: 30%"></div>
+                                <div class="bar bar-primary" style="height: 80%"></div>
+                                <span>화</span>
+                            </div>
+                            <div class="bar-group">
+                                <div class="bar bar-accent" style="height: 50%"></div>
+                                <div class="bar bar-primary" style="height: 40%"></div>
+                                <span>수</span>
+                            </div>
+                            <div class="bar-group">
+                                <div class="bar bar-accent" style="height: 20%"></div>
+                                <div class="bar bar-primary" style="height: 90%"></div>
+                                <span>목</span>
+                            </div>
+                            <div class="bar-group">
+                                <div class="bar bar-accent" style="height: 60%"></div>
+                                <div class="bar bar-primary" style="height: 50%"></div>
+                                <span>금</span>
+                            </div>
+                            <div class="bar-group">
+                                <div class="bar bar-accent" style="height: 10%"></div>
+                                <div class="bar bar-primary" style="height: 20%"></div>
+                                <span>토</span>
+                            </div>
+                            <div class="bar-group">
+                                <div class="bar bar-accent" style="height: 5%"></div>
+                                <div class="bar bar-primary" style="height: 15%"></div>
+                                <span>일</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 파이프라인 성공률 -->
+                <div class="glass-card chart-card">
+                    <div class="chart-header">
+                        <h3>파이프라인 성공률</h3>
+                    </div>
+                    <div class="chart-area donut-chart-container">
+                        <div class="donut-chart">
+                            <div class="donut-inner">
+                                <span class="donut-value">92%</span>
+                                <span class="donut-label">성공</span>
+                            </div>
+                        </div>
+                        <div class="chart-legend vertical">
+                            <span class="legend-item"><span class="dot bg-success"></span>성공 (92%)</span>
+                            <span class="legend-item"><span class="dot bg-error"></span>실패 (5%)</span>
+                            <span class="legend-item"><span class="dot bg-running"></span>지연 (3%)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 다운로드 가능한 리포트 목록 -->
+                <div class="glass-card chart-card">
+                    <div class="chart-header">
+                        <h3>최근 생성된 리포트</h3>
+                    </div>
+                    <ul class="report-list">
+                        <li class="report-item">
+                            <div class="report-info">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f43f5e" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                    <path d="M9 15h6"></path>
+                                </svg>
+                                <div>
+                                    <h4>주간 성과 리포트</h4>
+                                    <p>2026.09.20 - 2026.09.26</p>
+                                </div>
+                            </div>
+                            <button class="btn-download" title="다운로드">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                            </button>
+                        </li>
+                        <li class="report-item">
+                            <div class="report-info">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                    <path d="M16 13H8"></path>
+                                    <path d="M16 17H8"></path>
+                                    <path d="M10 9H8"></path>
+                                </svg>
+                                <div>
+                                    <h4>파이프라인 분석</h4>
+                                    <p>2026년 9월 전체 통계</p>
+                                </div>
+                            </div>
+                            <button class="btn-download" title="다운로드">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                            </button>
+                        </li>
+                        <li class="report-item">
+                            <div class="report-info">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                    <circle cx="12" cy="14" r="3"></circle>
+                                </svg>
+                                <div>
+                                    <h4>서버 리소스 사용량</h4>
+                                    <p>클러스터 모니터링 요약</p>
+                                </div>
+                            </div>
+                            <button class="btn-download" title="다운로드">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const themeToggle = document.getElementById('theme-toggle');
+        const moonIcon = document.querySelector('.moon-icon');
+        const sunIcon = document.querySelector('.sun-icon');
+
+        if (localStorage.getItem('theme') === 'light') {
+            document.documentElement.classList.add('light-mode');
+            if (moonIcon) moonIcon.style.display = 'none';
+            if (sunIcon) sunIcon.style.display = 'block';
+        }
+
+        if (themeToggle) {
+            themeToggle.addEventListener('click', () => {
+                document.documentElement.classList.toggle('light-mode');
+                const isLight = document.documentElement.classList.contains('light-mode');
+
+                localStorage.setItem('theme', isLight ? 'light' : 'dark');
+
+                if (isLight) {
+                    moonIcon.style.display = 'none';
+                    sunIcon.style.display = 'block';
+                } else {
+                    moonIcon.style.display = 'block';
+                    sunIcon.style.display = 'none';
+                }
+            });
+        }
+
+        // 로그아웃
+        document.getElementById('logout-btn').addEventListener('click', () => {
+            if (confirm('로그아웃 하시겠습니까?')) {
+                const theme = localStorage.getItem('theme');
+                localStorage.clear();
+                if (theme) localStorage.setItem('theme', theme);
+                window.location.href = 'login';
+            }
+        });
+    </script>
+</body>
+
+</html>

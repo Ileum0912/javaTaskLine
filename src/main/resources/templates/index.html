@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskLine - 대시보드</title>
+    <link rel="stylesheet" href="global.css">
+    <link rel="stylesheet" href="home.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="dashboard">
+        <!-- 사이드바 -->
+        <aside class="sidebar">
+            <div class="brand" onclick="window.location.reload();" style="cursor: pointer;" title="새로고침">
+                <div class="logo">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path d="M2 17L12 22L22 17" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path d="M2 12L12 17L22 12" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <h1>TaskLine</h1>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="index" class="nav-item active">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    대시보드
+                </a>
+                <a href="projects" class="nav-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    프로젝트
+                </a>
+                <!-- '자동화 파이프라인' and '리포트' removed per request -->
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="logout-btn" id="logout-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    로그아웃
+                </button>
+            </div>
+        </aside>
+
+        <!-- 메인 콘텐츠 영역 -->
+        <main class="main-content">
+            <!-- 헤더 -->
+            <header class="top-header">
+                <div class="header-search">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="text" placeholder="프로젝트, 태스크 검색...">
+                </div>
+                <div class="header-actions">
+                    <button class="theme-toggle" id="theme-toggle" aria-label="다크 모드 전환">
+                        <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            style="display: none;">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                    </button>
+                    <div class="profile-pic" onclick="window.location.href='profile'" style="cursor: pointer;" title="내 정보">
+                        <img src="https://ui-avatars.com/api/?name=User&background=8b5cf6&color=fff" alt="User Profile">
+                    </div>
+                </div>
+            </header>
+
+            <div class="welcome-section">
+                <h2>환영합니다, 팀장님 👋</h2>
+                <p>오늘의 워크플로우 상태를 확인하세요.</p>
+            </div>
+
+            <!-- 상태 요약 카드 -->
+            <section class="stats-grid">
+                <div class="glass-card stat-card">
+                    <div class="stat-icon" style="background: rgba(139, 92, 246, 0.2); color: var(--primary-color);">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <h3>전체 업무 수</h3>
+                        <p class="stat-value" id="stat-total">-</p>
+                        <span class="stat-trend">Total Tasks</span>
+                    </div>
+                </div>
+                <div class="glass-card stat-card">
+                    <div class="stat-icon" style="background: rgba(244, 63, 94, 0.2); color: #f43f5e;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="8" x2="12" y2="12"></line>
+                            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <h3>진행 전</h3>
+                        <p class="stat-value" id="stat-todo">-</p>
+                        <span class="stat-trend negative">TODO</span>
+                    </div>
+                </div>
+                <div class="glass-card stat-card">
+                    <div class="stat-icon" style="background: rgba(59, 130, 246, 0.2); color: #3b82f6;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <h3>진행 중</h3>
+                        <p class="stat-value" id="stat-in-progress">-</p>
+                        <span class="stat-trend" style="color: #3b82f6;">IN-PROGRESS</span>
+                    </div>
+                </div>
+                <div class="glass-card stat-card">
+                    <div class="stat-icon" style="background: rgba(16, 185, 129, 0.2); color: #10b981;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <h3>완료</h3>
+                        <p class="stat-value" id="stat-done">-</p>
+                        <span class="stat-trend positive">DONE</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 내 담당 프로젝트 진척도 -->
+            <section class="user-projects-progress">
+                <div class="section-header">
+                    <h3>내 담당 프로젝트 진척도</h3>
+                    <a href="projects" class="view-all">모두 보기</a>
+                </div>
+                <div class="glass-card projects-list" id="projects-list">
+                    <!-- JS에서 동적으로 채워질 예정 -->
+                    <div style="padding: 1.5rem; text-align: center; color: var(--text-secondary);">로딩 중...</div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // 공통 다크모드 로직
+        const themeToggle = document.getElementById('theme-toggle');
+        const moonIcon = document.querySelector('.moon-icon');
+        const sunIcon = document.querySelector('.sun-icon');
+
+        if (localStorage.getItem('theme') === 'light') {
+            document.documentElement.classList.add('light-mode');
+            if (moonIcon) moonIcon.style.display = 'none';
+            if (sunIcon) sunIcon.style.display = 'block';
+        }
+
+        if (themeToggle) {
+            themeToggle.addEventListener('click', () => {
+                document.documentElement.classList.toggle('light-mode');
+                const isLight = document.documentElement.classList.contains('light-mode');
+
+                localStorage.setItem('theme', isLight ? 'light' : 'dark');
+
+                if (isLight) {
+                    moonIcon.style.display = 'none';
+                    sunIcon.style.display = 'block';
+                } else {
+                    moonIcon.style.display = 'block';
+                    sunIcon.style.display = 'none';
+                }
+            });
+        }
+
+        // 로그아웃
+        document.getElementById('logout-btn').addEventListener('click', () => {
+            if (confirm('로그아웃 하시겠습니까?')) {
+                const theme = localStorage.getItem('theme');
+                localStorage.clear();
+                if (theme) localStorage.setItem('theme', theme);
+                window.location.href = 'login';
+            }
+        });
+    </script>
+    <script type="module">
+        import api from './api.js';
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const response = await api.getDashboardStats();
+                if (response.status === 200) {
+                    const stats = response.data;
+                    document.getElementById('stat-total').textContent = stats.total;
+                    document.getElementById('stat-todo').textContent = stats.todo;
+                    document.getElementById('stat-in-progress').textContent = stats.inProgress;
+                    document.getElementById('stat-done').textContent = stats.done;
+                }
+            } catch (error) {
+                console.error('통계 데이터를 불러오는 중 오류가 발생했습니다:', error);
+            }
+
+            try {
+                const projResponse = await api.getUserProjectsProgress();
+                if (projResponse.status === 200) {
+                    const projects = projResponse.data;
+                    const projectsListEl = document.getElementById('projects-list');
+                    projectsListEl.innerHTML = '';
+                    
+                    if (projects.length === 0) {
+                        projectsListEl.innerHTML = '<div style="padding: 1.5rem; text-align: center; color: var(--text-secondary);">담당 중인 프로젝트가 없습니다.</div>';
+                        return;
+                    }
+
+                    projects.forEach(proj => {
+                        const projHTML = `
+                            <div class="project-progress-item">
+                                <div class="project-progress-header">
+                                    <h4>${proj.name}</h4>
+                                    <span class="due-date">마감: ${proj.dueDate}</span>
+                                </div>
+                                <div class="progress-info">
+                                    <span>진행률</span>
+                                    <span>${proj.progress}%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: ${proj.progress}%; background: var(--primary-color);"></div>
+                                </div>
+                            </div>
+                        `;
+                        projectsListEl.insertAdjacentHTML('beforeend', projHTML);
+                    });
+                }
+            } catch (error) {
+                console.error('프로젝트 데이터를 불러오는 중 오류가 발생했습니다:', error);
+                document.getElementById('projects-list').innerHTML = '<div style="padding: 1.5rem; text-align: center; color: #f43f5e;">데이터를 불러오지 못했습니다.</div>';
+            }
+        });
+    </script>
+</body>
+
+</html>

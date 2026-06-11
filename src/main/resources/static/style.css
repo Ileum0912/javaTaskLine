@@ -1,0 +1,448 @@
+/*디폴트 값*/
+:root {
+    --bg-color: #0f172a;
+    --surface-color: #1e293b;
+    --surface-light: #334155;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --primary-color: #8b5cf6;
+    --primary-hover: #7c3aed;
+    --accent-color: #3b82f6;
+    --border-color: rgba(255, 255, 255, 0.1);
+    --glass-bg: rgba(30, 41, 59, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.05);
+    --brand-gradient: linear-gradient(to right, #fff, #cbd5e1);
+    --input-bg: rgba(15, 23, 42, 0.5);
+    --input-bg-focus: rgba(15, 23, 42, 0.8);
+    --btn-hover-bg: rgba(255, 255, 255, 0.05);
+    --overlay-gradient: linear-gradient(180deg, rgba(15, 23, 42, 0.2) 0%, rgba(15, 23, 42, 0.8) 100%);
+}
+
+/*라이트 모드 값*/
+:root.light-mode {
+    --bg-color: #f1f5f9;
+    --surface-color: #ffffff;
+    --surface-light: #f8fafc;
+    --text-primary: #0f172a;
+    --text-secondary: #64748b;
+    --primary-color: #7c3aed;
+    --primary-hover: #6d28d9;
+    --accent-color: #3b82f6;
+    --border-color: rgba(0, 0, 0, 0.1);
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(0, 0, 0, 0.05);
+    --brand-gradient: linear-gradient(to right, #0f172a, #475569);
+    --input-bg: rgba(241, 245, 249, 0.8);
+    --input-bg-focus: #ffffff;
+    --btn-hover-bg: rgba(0, 0, 0, 0.05);
+    --overlay-gradient: linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.9) 100%);
+}
+
+/*전체*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/*전체 바디*/
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background-image:
+        radial-gradient(at 0% 0%, rgba(139, 92, 246, 0.15) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(59, 130, 246, 0.15) 0px, transparent 50%);
+}
+
+/*로그인 컨테이너*/
+.login-container {
+    display: flex;
+    width: 90%;
+    max-width: 1100px;
+    height: 90vh;
+    min-height: 650px;
+    max-height: 900px;
+    background-color: var(--surface-color);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--border-color);
+    position: relative;
+    z-index: 1;
+}
+
+/*로그인 창 왼쪽*/
+.login-left {
+    flex: 1;
+    padding: 3rem 4rem;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 2;
+    background: var(--surface-color);
+}
+
+/*브랜드 로고&타이틀*/
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/*브랜드 타이틀*/
+.brand h1 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    background: var(--brand-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/*로그인 폼 감싸는 div*/
+.login-form-wrapper {
+    max-width: 400px;
+    width: 100%;
+    margin: auto;
+}
+
+/*환영합니다*/
+.login-form-wrapper h2 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+}
+
+/*로그인 폼 안내문구*/
+.login-form-wrapper p {
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+    font-size: 0.875rem;
+}
+
+/*입력칸 div*/
+.input-group {
+    margin-bottom: 1.25rem;
+}
+
+/*입력칸 label*/
+.input-group label {
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    margin-bottom: 0.375rem;
+    color: #cbd5e1;
+}
+
+/*입력칸*/
+.input-group input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background-color: var(--input-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+/*입력칸 포커스 효과*/
+.input-group input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+    background-color: var(--input-bg-focus);
+}
+
+/*입력칸 포커스 효과*/
+.input-group input::placeholder {
+    color: #64748b;
+}
+
+/*로그인 폼 actions*/
+.form-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+    font-size: 0.8125rem;
+}
+
+/*로그인 유지*/
+.remember-me {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    color: var(--text-secondary);
+}
+
+/*로그인 유지*/
+.remember-me input[type="checkbox"] {
+    accent-color: var(--primary-color);
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+/*비밀번호 찾기*/
+.forgot-password {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+/*비밀번호 찾기 포커스 효과*/
+.forgot-password:hover {
+    color: #a78bfa;
+    text-decoration: underline;
+}
+
+/*로그인 버튼*/
+.btn-login {
+    width: 100%;
+    padding: 0.875rem;
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+}
+
+/*로그인 버튼 포커스 효과*/
+.btn-login:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(139, 92, 246, 0.4);
+}
+
+/*로그인 버튼 클릭 효과*/
+.btn-login:active {
+    transform: translateY(0);
+}
+
+/*구분선*/
+.divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 1.25rem 0;
+    color: var(--text-secondary);
+    font-size: 0.8125rem;
+}
+
+/*구분선*/
+.divider::before,
+.divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid var(--border-color);
+}
+
+/*구분선 가운데 텍스트*/
+.divider span {
+    padding: 0 10px;
+}
+
+/*구글 로그인 버튼*/
+.btn-google {
+    width: 100%;
+    padding: 0.875rem;
+    background-color: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    transition: background-color 0.2s ease;
+}
+
+/*구글 로그인 버튼 포커스 효과*/
+.btn-google:hover {
+    background-color: var(--btn-hover-bg);
+}
+
+/*회원가입 안내문구*/
+.signup-prompt {
+    text-align: center;
+    margin-top: 2rem;
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+}
+
+/*회원가입*/
+.signup-prompt a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/*회원가입 포커스 효과*/
+.signup-prompt a:hover {
+    text-decoration: underline;
+}
+
+/*로그인 창 오른쪽*/
+.login-right {
+    flex: 1.2;
+    background-image: url('./assets/login_bg.png');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 4rem;
+}
+
+/*로그인 창 오른쪽 배경 오버레이*/
+.login-right::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--overlay-gradient);
+    z-index: 1;
+}
+
+/*로그인 창 오른쪽 유리 카드*/
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 2.5rem;
+    position: relative;
+    z-index: 2;
+    transform: translateY(0);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/*로그인 창 오른쪽 유리 카드 포커스 효과*/
+.glass-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+}
+
+/*로그인 창 오른쪽 유리 카드 제목*/
+.glass-card h3 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+    line-height: 1.2;
+}
+
+/*로그인 창 오른쪽 유리 카드 안내문구*/
+.glass-card p {
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+}
+
+/*로그인 창 오른쪽 유리 카드 기능*/
+.features {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+}
+
+/*로그인 창 오른쪽 유리 카드 기능*/
+.feature {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text-primary);
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+/*로그인 창 오른쪽 유리 카드 기능 점*/
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--accent-color);
+    box-shadow: 0 0 10px var(--accent-color);
+}
+
+/*다크 모드 토글 버튼*/
+.theme-toggle {
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+    background: transparent;
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--text-primary);
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+/*다크 모드 토글 버튼 포커스 효과*/
+.theme-toggle:hover {
+    background-color: var(--btn-hover-bg);
+}
+
+/*다크 모드 토글 버튼 아이콘*/
+.theme-toggle svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+}
+
+/*태블릿, 모바일 반응형*/
+@media (max-width: 900px) {
+    .login-container {
+        flex-direction: column;
+        align-items: center;
+        height: auto;
+        min-height: 70vh;
+        max-height: 90vh;
+        border-radius: 24px;
+        border: none;
+    }
+
+    .login-right {
+        display: none;
+    }
+
+    .login-left {
+        padding: 2rem;
+        justify-content: flex-start;
+    }
+
+    .brand {
+        position: relative;
+        top: 0;
+        left: 0;
+        margin-bottom: 1rem;
+    }
+}

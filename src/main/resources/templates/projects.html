@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskLine - 프로젝트</title>
+    <link rel="stylesheet" href="global.css">
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="projects.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="dashboard">
+        <!-- 사이드바 -->
+        <aside class="sidebar">
+            <div class="brand" onclick="window.location.reload();" style="cursor: pointer;" title="새로고침">
+                <div class="logo">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path d="M2 17L12 22L22 17" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path d="M2 12L12 17L22 12" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <h1>TaskLine</h1>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="index" class="nav-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    대시보드
+                </a>
+                <a href="projects" class="nav-item active">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    프로젝트
+                </a>
+                <!-- '자동화 파이프라인' and '리포트' removed per request -->
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="logout-btn" id="logout-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    로그아웃
+                </button>
+            </div>
+        </aside>
+
+        <!-- 메인 콘텐츠 영역 -->
+        <main class="main-content">
+            <!-- 헤더 -->
+            <header class="top-header">
+                <div class="header-search">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="text" placeholder="프로젝트 검색...">
+                </div>
+                <div class="header-actions">
+                    <button class="btn-primary" id="btn-open-create" style="background: var(--primary-color);">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                        새 프로젝트
+                    </button>
+                    <button class="btn-primary" id="btn-open-join" style="background: #10b981;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+                            <polyline points="10 17 15 12 10 7"></polyline>
+                            <line x1="15" y1="12" x2="3" y2="12"></line>
+                        </svg>
+                        프로젝트 참여
+                    </button>
+                    <button class="btn-primary" id="btn-open-invite" style="background: #f59e0b;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="8.5" cy="7" r="4"></circle>
+                            <line x1="20" y1="8" x2="20" y2="14"></line>
+                            <line x1="23" y1="11" x2="17" y2="11"></line>
+                        </svg>
+                        팀원 초대
+                    </button>
+                    <button class="theme-toggle" id="theme-toggle" aria-label="다크 모드 전환">
+                        <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            style="display: none;">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                    </button>
+                    <div class="profile-pic" onclick="window.location.href='profile'" style="cursor: pointer;"
+                        title="내 정보">
+                        <img src="https://ui-avatars.com/api/?name=User&background=8b5cf6&color=fff" alt="User Profile">
+                    </div>
+                </div>
+            </header>
+
+            <div class="page-title">
+                <h2>프로젝트</h2>
+                <div class="filter-group">
+                    <select class="custom-select">
+                        <option>모든 프로젝트</option>
+                        <option>진행 중</option>
+                        <option>완료됨</option>
+                        <option>보류 중</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- 프로젝트 그리드 -->
+            <section class="projects-grid" id="projects-grid"></section>
+
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal-overlay" id="modal-create">
+        <div class="modal-content glass-card">
+            <h3>새 프로젝트 생성</h3>
+            <div class="input-group">
+                <label>프로젝트 이름</label>
+                <input type="text" id="create-name" placeholder="예: 프론트엔드 리팩토링">
+            </div>
+            <div class="input-group">
+                <label>마감일</label>
+                <input type="text" id="create-due" placeholder="2000-01-01">
+            </div>
+            <div class="modal-actions">
+                <button class="btn-cancel" id="btn-close-create">취소</button>
+                <button class="btn-submit" id="btn-submit-create">생성하기</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-join">
+        <div class="modal-content glass-card">
+            <h3>프로젝트 참여</h3>
+            <p style="color: var(--text-secondary); margin-bottom: 1rem; font-size: 0.9rem;">공유받은 초대 코드를 입력하세요.</p>
+            <div class="input-group">
+                <label>초대 코드</label>
+                <input type="text" id="join-code" placeholder="예: INV-12345">
+            </div>
+            <div class="modal-actions">
+                <button class="btn-cancel" id="btn-close-join">취소</button>
+                <button class="btn-submit" id="btn-submit-join" style="background: #10b981;">참여하기</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-invite">
+        <div class="modal-content glass-card">
+            <h3>팀원 초대</h3>
+            <div class="input-group">
+                <label>초대할 팀원 이메일</label>
+                <input type="email" id="invite-email" placeholder="email@company.com">
+            </div>
+            <div class="input-group">
+                <label>대상 프로젝트</label>
+                <select class="custom-select" id="invite-project"
+                    style="width: 100%; margin-top: 0.5rem; background: transparent; border: 1px solid var(--border-color); color: var(--text-primary); padding: 0.75rem;">
+                    <option value="1">프론트엔드 리팩토링</option>
+                    <option value="2">데이터베이스 마이그레이션</option>
+                    <option value="3">디자인 시스템 구축</option>
+                </select>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-cancel" id="btn-close-invite">취소</button>
+                <button class="btn-submit" id="btn-submit-invite" style="background: #f59e0b;">초대 보내기</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const themeToggle = document.getElementById('theme-toggle');
+        const moonIcon = document.querySelector('.moon-icon');
+        const sunIcon = document.querySelector('.sun-icon');
+
+        if (localStorage.getItem('theme') === 'light') {
+            document.documentElement.classList.add('light-mode');
+            if (moonIcon) moonIcon.style.display = 'none';
+            if (sunIcon) sunIcon.style.display = 'block';
+        }
+
+        if (themeToggle) {
+            themeToggle.addEventListener('click', () => {
+                document.documentElement.classList.toggle('light-mode');
+                const isLight = document.documentElement.classList.contains('light-mode');
+
+                localStorage.setItem('theme', isLight ? 'light' : 'dark');
+
+                if (isLight) {
+                    moonIcon.style.display = 'none';
+                    sunIcon.style.display = 'block';
+                } else {
+                    moonIcon.style.display = 'block';
+                    sunIcon.style.display = 'none';
+                }
+            });
+        }
+
+        // 로그아웃
+        document.getElementById('logout-btn').addEventListener('click', () => {
+            if (confirm('로그아웃 하시겠습니까?')) {
+                const theme = localStorage.getItem('theme');
+                localStorage.clear();
+                if (theme) localStorage.setItem('theme', theme);
+                window.location.href = 'login';
+            }
+        });
+    </script>
+    <script type="module">
+        import api from './api.js';
+
+        // 모달 요소
+        const modalCreate = document.getElementById('modal-create');
+        const modalJoin = document.getElementById('modal-join');
+        const modalInvite = document.getElementById('modal-invite');
+
+        // 열기 버튼
+        document.getElementById('btn-open-create').addEventListener('click', () => modalCreate.style.display = 'flex');
+        document.getElementById('btn-open-join').addEventListener('click', () => modalJoin.style.display = 'flex');
+        document.getElementById('btn-open-invite').addEventListener('click', () => modalInvite.style.display = 'flex');
+
+        // 닫기 버튼
+        document.getElementById('btn-close-create').addEventListener('click', () => modalCreate.style.display = 'none');
+        document.getElementById('btn-close-join').addEventListener('click', () => modalJoin.style.display = 'none');
+        document.getElementById('btn-close-invite').addEventListener('click', () => modalInvite.style.display = 'none');
+
+        // 액션: 생성
+        // document.getElementById('btn-submit-create').addEventListener('click', async () => {
+        //     const name = document.getElementById('create-name').value.trim();
+        //     const dueDate = document.getElementById('create-due').value.trim();
+        //     if(!name) return alert('프로젝트 이름을 입력하세요.');
+
+        //     try {
+        //         const res = await api.createProject({ name, dueDate });
+        //         alert(res.message);
+        //         modalCreate.style.display = 'none';
+        //         document.getElementById('create-name').value = '';
+        //         document.getElementById('create-due').value = '';
+        //     } catch (err) {
+        //         alert(err.message);
+        //     }
+        // });
+        document.getElementById('btn-submit-create')
+            .addEventListener('click', async () => {
+
+                const projectName =
+                    document.getElementById('create-name').value;
+
+                const dueDate =
+                    document.getElementById('create-due').value;
+
+                const formData = new URLSearchParams();
+
+                formData.append('projectName', projectName);
+                formData.append('dueDate', dueDate);
+
+                const response = await fetch('/projects/create', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.text();
+
+                alert(result);
+
+                modalCreate.style.display = 'none';
+
+                document.getElementById('create-name').value = '';
+                document.getElementById('create-due').value = '';
+
+                await loadProjects();
+                // await window.loadProjects();
+            });
+
+
+        // 액션: 참여
+        document.getElementById('btn-submit-join').addEventListener('click', async () => {
+            const code = document.getElementById('join-code').value.trim();
+            if (!code) return alert('초대 코드를 입력하세요.');
+
+            try {
+                const res = await api.joinProject(code);
+                alert(res.message);
+                modalJoin.style.display = 'none';
+                document.getElementById('join-code').value = '';
+            } catch (err) {
+                alert(err.message);
+            }
+        });
+
+        // 액션: 초대
+        document.getElementById('btn-submit-invite').addEventListener('click', async () => {
+            const email = document.getElementById('invite-email').value.trim();
+            const projectId = document.getElementById('invite-project').value;
+            if (!email) return alert('이메일을 입력하세요.');
+
+            try {
+                const res = await api.inviteTeamMember(email, projectId);
+                alert(res.message);
+                modalInvite.style.display = 'none';
+                document.getElementById('invite-email').value = '';
+            } catch (err) {
+                alert(err.message);
+            }
+        });
+    </script>
+</body>
+
+</html>
+
+<!-- <section class="projects-grid">
+                 프로젝트 카드 1 
+<div class="glass-card project-card">
+    <div class="project-header">
+        <div class="project-icon bg-purple">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+            </svg>
+        </div>
+        <span class="badge badge-running">진행 중</span>
+    </div>
+    <div class="project-info">
+        <h3>프론트엔드 리팩토링</h3>
+        <p>기존 레거시 코드를 React 18과 TypeScript로 마이그레이션합니다.</p>
+    </div>
+    <div class="project-progress">
+        <div class="progress-info">
+            <span>진행률</span>
+            <span>65%</span>
+        </div>
+        <div class="progress-bar">
+            <div class="progress-fill" style="width: 65%; background: var(--primary-color);"></div>
+        </div>
+    </div>
+    <div class="project-footer">
+        <div class="team-avatars">
+            <img src="https://ui-avatars.com/api/?name=A&background=random" alt="team">
+            <img src="https://ui-avatars.com/api/?name=B&background=random" alt="team">
+            <img src="https://ui-avatars.com/api/?name=C&background=random" alt="team">
+            <div class="avatar-more">+2</div>
+        </div>
+        <span class="due-date">마감: 10월 15일</span>
+    </div>
+</div>
+
+프로젝트 카드 2
+<div class="glass-card project-card">
+    <div class="project-header">
+        <div class="project-icon bg-blue">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+            </svg>
+        </div>
+        <span class="badge badge-success">완료됨</span>
+    </div>
+    <div class="project-info">
+        <h3>데이터베이스 마이그레이션</h3>
+        <p>PostgreSQL에서 새로운 클러스터로 데이터를 안전하게 이전합니다.</p>
+    </div>
+    <div class="project-progress">
+        <div class="progress-info">
+            <span>진행률</span>
+            <span>100%</span>
+        </div>
+        <div class="progress-bar">
+            <div class="progress-fill" style="width: 100%; background: #10b981;"></div>
+        </div>
+    </div>
+    <div class="project-footer">
+        <div class="team-avatars">
+            <img src="https://ui-avatars.com/api/?name=D&background=random" alt="team">
+            <img src="https://ui-avatars.com/api/?name=E&background=random" alt="team">
+        </div>
+        <span class="due-date">완료일: 9월 28일</span>
+    </div>
+</div>
+
+프로젝트 카드 3
+<div class="glass-card project-card">
+    <div class="project-header">
+        <div class="project-icon bg-pink">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+            </svg>
+        </div>
+        <span class="badge badge-error">지연됨</span>
+    </div>
+    <div class="project-info">
+        <h3>디자인 시스템 구축</h3>
+        <p>사내 공통 UI 컴포넌트 라이브러리 및 디자인 토큰을 정의합니다.</p>
+    </div>
+    <div class="project-progress">
+        <div class="progress-info">
+            <span>진행률</span>
+            <span>30%</span>
+        </div>
+        <div class="progress-bar">
+            <div class="progress-fill" style="width: 30%; background: #f43f5e;"></div>
+        </div>
+    </div>
+    <div class="project-footer">
+        <div class="team-avatars">
+            <img src="https://ui-avatars.com/api/?name=F&background=random" alt="team">
+            <img src="https://ui-avatars.com/api/?name=G&background=random" alt="team">
+            <img src="https://ui-avatars.com/api/?name=H&background=random" alt="team">
+        </div>
+        <span class="due-date" style="color: #f43f5e">마감: 9월 30일</span>
+    </div>
+</div>
+</section> -->

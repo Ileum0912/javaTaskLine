@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskLine - 회원가입</title>
+    <link rel="stylesheet" href="global.css">
+    <link rel="stylesheet" href="login.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="login-container">
+        <div class="login-left">
+            <button class="theme-toggle" id="theme-toggle" aria-label="다크 모드 전환">
+                <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+                <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    style="display: none;">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+            </button>
+            <div class="brand">
+                <div class="logo">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path d="M2 17L12 22L22 17" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path d="M2 12L12 17L22 12" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <h1>TaskLine</h1>
+            </div>
+
+            <div class="login-form-wrapper signup-form-wrapper">
+                <h2>회원가입</h2>
+                <p>계정을 생성하고 팀의 워크플로우에 합류하세요.</p>
+
+                <!-- <form class="login-form"> -->
+                <form class="login-form" action="/signup" method="post">
+                    <div class="input-group">
+                        <label for="email">이메일</label>
+                        <input type="email" id="email" name="email" placeholder="example@company.com" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="name">이름</label>
+                        <input type="text" id="name" name="name" placeholder="NAME" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="userId">아이디</label>
+                        <input type="text" id="userId" name="loginId" placeholder="ID" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="password">비밀번호</label>
+                        <input type="password" id="password" name="password" placeholder="PASSWORD" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="passwordConfirm">비밀번호 확인</label>
+                        <input type="password" id="passwordConfirm" placeholder="PASSWORD CONFIRM" required>
+
+                        <span id="passwordError"
+                            style="color: #f43f5e; font-size: 0.75rem; margin-top: 0.5rem; display: none;">
+                            비밀번호가 일치하지 않습니다.
+                        </span>
+
+                        <span id="signupError"
+                            style="color: #f43f5e; font-size: 0.75rem; margin-top: 0.5rem; display: none;">
+                            이미 사용 중인 계정입니다.
+                        </span>
+                    </div>
+
+                    <button type="submit" class="btn-login" style="margin-top: 1rem;">가입하기</button>
+                </form>
+
+                <p class="signup-prompt">이미 계정이 있으신가요? <a href="login">로그인</a></p>
+            </div>
+        </div>
+
+        <div class="login-right">
+            <div class="glass-card">
+                <h3>생산성의 새로운 기준</h3>
+                <p>팀의 워크플로우를 최적화하고 성과를 극대화하세요. 모든 프로젝트를 한 곳에서 관리할 수 있습니다.</p>
+                <div class="features">
+                    <div class="feature">
+                        <span class="dot"></span> 실시간 협업
+                    </div>
+                    <div class="feature">
+                        <span class="dot" style="background-color: #f43f5e; box-shadow: 0 0 10px #f43f5e;"></span> 자동화
+                        파이프라인
+                    </div>
+                    <div class="feature">
+                        <span class="dot" style="background-color: #10b981; box-shadow: 0 0 10px #10b981;"></span> 성과 분석
+                        대시보드
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const themeToggle = document.getElementById('theme-toggle');
+        const moonIcon = document.querySelector('.moon-icon');
+        const sunIcon = document.querySelector('.sun-icon');
+
+        if (localStorage.getItem('theme') === 'light') {
+            document.documentElement.classList.add('light-mode');
+            moonIcon.style.display = 'none';
+            sunIcon.style.display = 'block';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            document.documentElement.classList.toggle('light-mode');
+            const isLight = document.documentElement.classList.contains('light-mode');
+
+            localStorage.setItem('theme', isLight ? 'light' : 'dark');
+
+            if (isLight) {
+                moonIcon.style.display = 'none';
+                sunIcon.style.display = 'block';
+            } else {
+                moonIcon.style.display = 'block';
+                sunIcon.style.display = 'none';
+            }
+        });
+    </script>
+    <!-- <script type="module">
+        import api from './api.js';
+
+        const signupBtn = document.getElementById('signupBtn');
+        const emailInput = document.getElementById('email');
+        const userIdInput = document.getElementById('userId');
+        const passwordInput = document.getElementById('password');
+        const passwordConfirmInput = document.getElementById('passwordConfirm');
+        const passwordError = document.getElementById('passwordError');
+
+        function validatePasswordMatch() {
+            if (passwordConfirmInput.value && passwordInput.value !== passwordConfirmInput.value) {
+                passwordError.style.display = 'block';
+                return false;
+            } else {
+                passwordError.style.display = 'none';
+                return true;
+            }
+        }
+
+        passwordInput.addEventListener('input', validatePasswordMatch);
+        passwordConfirmInput.addEventListener('input', validatePasswordMatch);
+
+        signupBtn.addEventListener('click', async () => {
+            const email = emailInput.value.trim();
+            const id = userIdInput.value.trim();
+            const password = passwordInput.value.trim();
+            const passwordConfirm = passwordConfirmInput.value.trim();
+
+            if (!email || !id || !password || !passwordConfirm) {
+                alert('모든 정보를 입력해주세요.');
+                return;
+            }
+
+            if (!validatePasswordMatch()) {
+                alert('비밀번호가 일치하지 않습니다.');
+                return;
+            }
+
+            try {
+                signupBtn.textContent = '가입 중...';
+                signupBtn.disabled = true;
+
+                // const response = await api.signup(email, id, password);
+
+                if (response.status === 201) {
+                    alert('회원가입이 완료되었습니다. 로그인 페이지로 이동합니다.');
+                    window.location.href = 'login.html';
+                }
+            } catch (error) {
+                alert(error.message || '회원가입 중 오류가 발생했습니다.');
+            } finally {
+                signupBtn.textContent = '가입하기';
+                signupBtn.disabled = false;
+            }
+        });
+    </script> -->
+    <script>
+        const params = new URLSearchParams(window.location.search);
+
+        if (params.get("error") === "duplicate") {
+            document.getElementById("signupError").style.display = "block";
+        }
+    </script>
+</body>
+
+</html>

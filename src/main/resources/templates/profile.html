@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskLine - 내 정보</title>
+    <link rel="stylesheet" href="global.css">
+    <link rel="stylesheet" href="home.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .profile-container {
+            max-width: 800px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .profile-avatar-large {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid var(--surface-color);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            object-fit: cover;
+        }
+
+        .profile-name h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-name p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .profile-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .info-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .info-group label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .info-value {
+            font-size: 1rem;
+            color: var(--text-primary);
+            padding: 0.75rem 1rem;
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        :root.light-mode .info-value {
+            background: rgba(0, 0, 0, 0.02);
+        }
+
+        .btn-edit {
+            align-self: flex-start;
+            padding: 0.75rem 1.5rem;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 1rem;
+        }
+
+        .btn-edit:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="dashboard">
+        <!-- 사이드바 -->
+        <aside class="sidebar">
+            <div class="brand" onclick="window.location.href='index'" style="cursor: pointer;" title="메인으로">
+                <div class="logo">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path d="M2 17L12 22L22 17" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path d="M2 12L12 17L22 12" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <h1>TaskLine</h1>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="index" class="nav-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    대시보드
+                </a>
+                <a href="projects" class="nav-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    프로젝트
+                </a>
+                <!-- '자동화 파이프라인' and '리포트' removed per request -->
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="login" class="logout-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    로그아웃
+                </a>
+            </div>
+        </aside>
+
+        <!-- 메인 콘텐츠 영역 -->
+        <main class="main-content">
+            <!-- 헤더 -->
+            <header class="top-header">
+                <div class="header-search">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="text" placeholder="통합 검색...">
+                </div>
+                <div class="header-actions">
+                    <button class="theme-toggle" id="theme-toggle" aria-label="다크 모드 전환">
+                        <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            style="display: none;">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                    </button>
+                    <div class="profile-pic" onclick="window.location.reload();" style="cursor: pointer;" title="내 정보 새로고침">
+                        <img th:src="'https://ui-avatars.com/api/?name=' + (${user != null ? user.name : 'Guest'}) + '&background=8b5cf6&color=fff'">
+                    </div>
+                </div>
+            </header>
+
+            <div class="profile-container">
+                <div class="glass-card" style="padding: 3rem;">
+                    <div class="profile-header">
+                        <img th:src="'https://ui-avatars.com/api/?name=' + ${user.name} + '&background=8b5cf6&color=fff&size=200'" class="profile-avatar-large">
+                        <div class="profile-name" style="flex: 1;">
+                            <h2 th:text="${user.name}">-</h2>
+                            <input type="text" id="edit-name" style="display: none; font-size: 2rem; font-weight: 700; margin-bottom: 0.5rem; width: 100%; background: transparent; border: 1px solid var(--border-color); color: var(--text-primary); border-radius: 8px; padding: 0.25rem 0.5rem;">
+                            
+                            <p id="profile-role">TaskLine 사용자</p>
+                            <input type="text" id="edit-role" style="display: none; font-size: 1.1rem; width: 100%; background: transparent; border: 1px solid var(--border-color); color: var(--text-secondary); border-radius: 8px; padding: 0.25rem 0.5rem;">
+                        </div>
+                    </div>
+                    
+                    <div class="profile-content">
+                        <div class="info-group">
+                            <label>아이디</label>
+                            <div class="info-value" th:text="${user.loginId}">-</div>
+                            <input type="text" id="edit-id" class="info-value" style="display: none; width: 100%; box-sizing: border-box; color: var(--text-primary);">
+                        </div>
+                        
+                        <div class="info-group">
+                            <label>이메일</label>
+                            <div class="info-value" th:text="${user.email}">-</div>
+                            <input type="email" id="edit-email" class="info-value" style="display: none; width: 100%; box-sizing: border-box; color: var(--text-primary);">
+                        </div>
+
+                        <div class="info-group">
+                            <label>가입일</label>
+                            <div class="info-value" th:text="${#temporals.format(user.createdAt, 'yyyy-MM-dd')}">-</div>
+                            
+                        </div>
+
+                        <div class="action-buttons" style="display: flex; gap: 1rem; margin-top: 1rem;">
+                            <button class="btn-edit" id="btn-edit" style="margin-top: 0;">프로필 수정</button>
+                            <button class="btn-edit" id="btn-save" style="display: none; background: #10b981; margin-top: 0;">저장</button>
+                            <button class="btn-edit" id="btn-cancel" style="display: none; background: #6b7280; margin-top: 0;">취소</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const themeToggle = document.getElementById('theme-toggle');
+        const moonIcon = document.querySelector('.moon-icon');
+        const sunIcon = document.querySelector('.sun-icon');
+
+        if (localStorage.getItem('theme') === 'light') {
+            document.documentElement.classList.add('light-mode');
+            if (moonIcon) moonIcon.style.display = 'none';
+            if (sunIcon) sunIcon.style.display = 'block';
+        }
+
+        if (themeToggle) {
+            themeToggle.addEventListener('click', () => {
+                document.documentElement.classList.toggle('light-mode');
+                const isLight = document.documentElement.classList.contains('light-mode');
+
+                localStorage.setItem('theme', isLight ? 'light' : 'dark');
+
+                if (isLight) {
+                    moonIcon.style.display = 'none';
+                    sunIcon.style.display = 'block';
+                } else {
+                    moonIcon.style.display = 'block';
+                    sunIcon.style.display = 'none';
+                }
+            });
+        }
+    </script>
+    <!-- <script type="module">
+        import api from './api.js';
+
+        let currentProfileData = null;
+
+        const elName = document.getElementById('profile-name');
+        const elRole = document.getElementById('profile-role');
+        const elId = document.getElementById('profile-id');
+        const elEmail = document.getElementById('profile-email');
+
+        const editName = document.getElementById('edit-name');
+        const editRole = document.getElementById('edit-role');
+        const editId = document.getElementById('edit-id');
+        const editEmail = document.getElementById('edit-email');
+
+        const btnEdit = document.getElementById('btn-edit');
+        const btnSave = document.getElementById('btn-save');
+        const btnCancel = document.getElementById('btn-cancel');
+
+        function renderProfile(profile) {
+            document.getElementById('profile-avatar').src = profile.avatarUrl;
+            elName.textContent = profile.name;
+            elRole.textContent = profile.role;
+            elId.textContent = profile.id;
+            elEmail.textContent = profile.email;
+            document.getElementById('profile-join-date').textContent = profile.joinDate;
+        }
+
+        function toggleEditMode(isEditing) {
+            const displayEls = [elName, elRole, elId, elEmail, btnEdit];
+            const editEls = [editName, editRole, editId, editEmail, btnSave, btnCancel];
+
+            displayEls.forEach(el => el.style.display = isEditing ? 'none' : 'block');
+            editEls.forEach(el => el.style.display = isEditing ? 'block' : 'none');
+
+            if (isEditing && currentProfileData) {
+                editName.value = currentProfileData.name;
+                editRole.value = currentProfileData.role;
+                editId.value = currentProfileData.id;
+                editEmail.value = currentProfileData.email;
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const response = await api.getUserProfile();
+                if (response.status === 200) {
+                    currentProfileData = response.data;
+                    renderProfile(currentProfileData);
+                }
+            } catch (error) {
+                console.error('프로필 데이터를 불러오는 중 오류가 발생했습니다:', error);
+                alert('프로필 데이터를 불러오지 못했습니다.');
+            }
+        });
+
+        btnEdit.addEventListener('click', () => toggleEditMode(true));
+        
+        btnCancel.addEventListener('click', () => toggleEditMode(false));
+
+        btnSave.addEventListener('click', async () => {
+            const updatedData = {
+                name: editName.value.trim(),
+                role: editRole.value.trim(),
+                id: editId.value.trim(),
+                email: editEmail.value.trim()
+            };
+
+            if (!updatedData.name || !updatedData.id || !updatedData.email) {
+                alert('이름, 아이디, 이메일은 필수 항목입니다.');
+                return;
+            }
+
+            try {
+                btnSave.textContent = '저장 중...';
+                btnSave.disabled = true;
+
+                const response = await api.updateUserProfile(updatedData);
+                if (response.status === 200) {
+                    currentProfileData = response.data;
+                    renderProfile(currentProfileData);
+                    toggleEditMode(false);
+                    alert(response.message);
+                }
+            } catch (error) {
+                console.error('프로필 수정 중 오류 발생:', error);
+                alert('프로필 수정 중 오류가 발생했습니다.');
+            } finally {
+                btnSave.textContent = '저장';
+                btnSave.disabled = false;
+            }
+        });
+    </script> -->
+</body>
+
+</html>

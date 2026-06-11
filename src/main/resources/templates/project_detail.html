@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskLine - 프로젝트 상세</title>
+    <link rel="stylesheet" href="/global.css">
+    <link rel="stylesheet" href="/projects.css">
+    <link rel="stylesheet" href="/home.css">
+    <link rel="stylesheet" href="/project_detail.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="dashboard">
+        <!-- 사이드바 (projects.html과 동일한 구조를 사용) -->
+        <aside class="sidebar">
+            <div class="brand" onclick="window.location.reload();" title="새로고침">
+                <div class="logo">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path d="M2 17L12 22L22 17" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path d="M2 12L12 17L22 12" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <h1>TaskLine</h1>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="/index" class="nav-item active">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    대시보드
+                </a>
+                <a href="/projects" class="nav-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    프로젝트
+                </a>
+                <!-- '자동화 파이프라인' and '리포트' removed per request -->
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="logout-btn" id="logout-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    로그아웃
+                </button>
+            </div>
+        </aside>
+
+        <!-- 메인 콘텐츠 영역 -->
+        <main class="main-content">
+            <!-- 헤더 (검색, 액션, 테마 토글, 프로필) -->
+            <header class="top-header">
+                <div class="header-actions">
+                    <button class="theme-toggle" id="theme-toggle" aria-label="다크 모드 전환">
+                        <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="5"></circle>
+                        </svg>
+                    </button>
+                    <div class="profile-pic" onclick="window.location.href='/profile'" title="내 정보">
+                        <img src="https://ui-avatars.com/api/?name=User&background=8b5cf6&color=fff" alt="User Profile">
+                    </div>
+                </div>
+            </header>
+
+            <div class="page-title">
+                <h2 id="projectTitle">프로젝트 상세</h2>
+            </div>
+
+            <!-- 프로젝트 상세 표시 영역 -->
+            <section class="project_detail">
+                <div class="glass-card">
+                    <h3 id="projectName">프로젝트 이름 로딩 중...</h3>
+                    <div class="meta-row">
+                        <div><strong>프로젝트 ID:</strong> <span id="projectId">-</span></div>
+                        <div><strong>생성일:</strong> <time id="projectCreated">-</time></div>
+                        <div><strong>마감일:</strong> <time id="projectDue">-</time></div>
+                    </div>
+
+                    <article class="description">
+                        <h4>설명</h4>
+                        <p id="projectDescription">로딩 중...</p>
+                    </article>
+
+                    <section class="participants">
+                        <h4>참여자</h4>
+                        <ul id="participantsList">
+                            <li>로딩 중...</li>
+                        </ul>
+                    </section>
+
+                    <!-- 워크플로우 섹션은 아래에서 별도로 렌더링됩니다. -->
+
+                    <div class="meta-actions">
+                        <a href="/projects" class="btn">목록으로 돌아가기</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- glass-card 하단의 별도 워크플로우 패널 (업무 카드를 상태별로 렌더링) -->
+            <section class="workflow-panel">
+                <div class="glass-card">
+                    <div class="workflow-header">
+                        <h4>업무 워크플로우</h4>
+                    </div>
+                    <div class="workflow-columns">
+                        <div class="workflow-column">
+                            <h5>TODO</h5>
+                            <div id="col-todo"></div>
+                        </div>
+
+                        <div class="workflow-column">
+                            <h5>IN PROGRESS</h5>
+                            <div id="col-inprogress"></div>
+                        </div>
+
+                        <div class="workflow-column">
+                            <h5>DONE</h5>
+                            <div id="col-done"></div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- 작업 보관함: 생성된 작업이 맨 하단에 카드 형태로 보관 -->
+            <section class="task-storage-panel">
+                <div class="glass-card">
+                    <div class="storage-actions">
+                        <h4>작업 보관함 (드래그하여 워크플로우에 배치하세요)</h4>
+                        <button id="btn-open-create-task" class="btn btn-create">업무 생성 + </button>
+                    </div>
+                    <div id="taskStorage"></div>
+
+                    <!-- 이동된 모달: 페이지 어디에 있어도 동작하지만 보관함 근처에 위치시킴 -->
+                    <dialog id="modal-create-task" class="modal-overlay" role="dialog" aria-modal="true">
+                        <div class="modal-content glass-card" role="document">
+                            <h3>새 업무 생성</h3>
+                            <div class="input-group">
+                                <label>프로젝트 ID</label>
+                                <input type="text" id="task-project-id" value="" readonly>
+                            </div>
+                            <div class="input-group">
+                                <label>업무명 (short)</label>
+                                <input type="text" id="task-short" placeholder="업무명 예: 로그인 버그">
+                            </div>
+                            <div class="input-group">
+                                <label>제목</label>
+                                <input type="text" id="task-title" placeholder="상세 제목">
+                            </div>
+                            <div class="input-group">
+                                <label>담당자 (프로젝트 참여자 중 선택)</label>
+                                <select id="task-assignee">
+                                    <option value="">담당자 선택</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label>설명</label>
+                                <textarea id="task-desc" rows="3"></textarea>
+                            </div>
+                            <div class="input-group input-row">
+                                <div class="flex-1">
+                                    <label>상태</label>
+                                    <select id="task-status">
+                                        <option value="todo">대기중 (초기값)</option>
+                                        <option value="inprogress">진행중</option>
+                                    </select>
+                                </div>
+                                <div class="w-140">
+                                    <label>우선순위</label>
+                                    <select id="task-priority">
+                                        <option value="low">낮음</option>
+                                        <option value="medium" selected>보통</option>
+                                        <option value="high">높음</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="modal-actions">
+                                <button id="btn-cancel-create-task" class="btn-cancel">취소</button>
+                                <button id="btn-submit-create-task" class="btn-submit">생성</button>
+                            </div>
+                        </div>
+                    </dialog>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        // 테마 토글 복사
+        const themeToggle = document.getElementById('theme-toggle');
+        const moonIcon = document.querySelector('.moon-icon');
+        const sunIcon = document.querySelector('.sun-icon');
+
+        if (localStorage.getItem('theme') === 'light') {
+            document.documentElement.classList.add('light-mode');
+            if (moonIcon) moonIcon.style.display = 'none';
+            if (sunIcon) sunIcon.style.display = 'block';
+        }
+
+        if (themeToggle) {
+            themeToggle.addEventListener('click', () => {
+                document.documentElement.classList.toggle('light-mode');
+                const isLight = document.documentElement.classList.contains('light-mode');
+
+                localStorage.setItem('theme', isLight ? 'light' : 'dark');
+
+                if (isLight) {
+                    moonIcon.style.display = 'none';
+                    sunIcon.style.display = 'block';
+                } else {
+                    moonIcon.style.display = 'block';
+                    sunIcon.style.display = 'none';
+                }
+            });
+        }
+
+        // 로그아웃 핸들러
+        const logoutBtn = document.getElementById('logout-btn');
+        if (logoutBtn) {
+            logoutBtn.addEventListener('click', () => {
+                if (confirm('로그아웃 하시겠습니까?')) {
+                    const theme = localStorage.getItem('theme');
+                    localStorage.clear();
+                    if (theme) localStorage.setItem('theme', theme);
+                    window.location.href = '/login';
+                }
+            });
+        }
+    </script>
+
+    <script>
+        /*
+         프로젝트 상세 로드
+
+         Backend contract (for backend developers):
+         - Endpoint: GET /api/projects/:id  (or GET /projects/detail?id=ID)
+         - Response (200): { status: 200, data: { id, name, description, createdAt, dueDate, participants: [{id,name,role}] } }
+         - Error: appropriate HTTP status + { message: 'error message' }
+        */
+
+        (function () {
+            // const q = new URLSearchParams(window.location.search);
+            // const id = q.get('id');
+            const path = window.location.pathname;
+            const id = path.split('/').pop();
+
+            const elName = document.getElementById('projectName');
+            const elId = document.getElementById('projectId');
+            const elCreated = document.getElementById('projectCreated');
+            const elDue = document.getElementById('projectDue');
+            const elDesc = document.getElementById('projectDescription');
+            const elList = document.getElementById('participantsList');
+
+            function formatDate(iso) {
+                if (!iso) return '-';
+                try { return new Date(iso).toLocaleString(); } catch (e) { return iso; }
+            }
+
+            // open modal button
+            const btnOpenCreateTask = document.getElementById('btn-open-create-task');
+            if (btnOpenCreateTask) {
+                btnOpenCreateTask.addEventListener('click', () => {
+                    setupTaskModal();
+                    // populate participants into select
+                    const sel = document.getElementById('task-assignee');
+                    if (sel) {
+                        sel.innerHTML = '<option value="">선택하세요</option>';
+                        participantsCache.forEach(m => {
+                            const opt = document.createElement('option');
+                            opt.value = m.id;
+                            opt.textContent = m.name + (m.role ? ` (${m.role})` : '');
+                            sel.appendChild(opt);
+                        });
+                    }
+                    // set project id into modal input
+                    const projInput = document.getElementById('task-project-id');
+                    if (projInput) projInput.value = id;
+
+                    const modal = document.getElementById('modal-create-task');
+                    if (modal) {
+                        try {
+                            if (typeof modal.showModal === 'function') {
+                                modal.showModal();
+                                // 즉시 포커스: short 입력으로
+                                const first = modal.querySelector('#task-short');
+                                if (first) first.focus();
+                            } else {
+                                modal.style.display = 'flex';
+                                const first = modal.querySelector('#task-short');
+                                if (first) first.focus();
+                            }
+                        } catch (e) {
+                            // fallback
+                            modal.style.display = 'flex';
+                        }
+                    }
+                });
+            }
+
+            // 프로젝트 id가 제공되지 않은 경우: fetch는 건너뛰되
+            // UI는 안내 문구를 보여주고 아래 로직(모달, 작업 보관함)은 동작하도록 처리합니다.
+            let skipFetch = false;
+            if (!id) {
+                elName.textContent = '프로젝트 ID가 제공되지 않았습니다.';
+                elDesc.textContent = 'URL에 ?id=PROJECT_ID 형식으로 전달해주세요.';
+                elList.innerHTML = '';
+                skipFetch = true;
+            }
+
+            // 모달/생성 관련 요소 준비
+            let participantsCache = [];
+
+            // 정적 <dialog id="modal-create-task"> 요소를 초기화하고 이벤트를 바인딩합니다.
+            function setupTaskModal() {
+                const modal = document.getElementById('modal-create-task');
+                if (!modal) return;
+                // 초기화 중복 방지
+                if (modal.dataset._initialized) return;
+
+                const btnCancel = modal.querySelector('#btn-cancel-create-task');
+                const btnSubmit = modal.querySelector('#btn-submit-create-task');
+
+                if (btnCancel) {
+                    btnCancel.addEventListener('click', () => {
+                        try { if (typeof modal.close === 'function') modal.close(); else modal.style.display = 'none'; } catch (e) { }
+                    });
+                }
+
+                // ESC 키로 닫기 (dialog는 기본적으로 ESC로 닫힐 수 있으나 안전성 차원에서 추가)
+                modal.addEventListener('keydown', (ev) => {
+                    if (ev.key === 'Escape') {
+                        try { if (typeof modal.close === 'function') modal.close(); else modal.style.display = 'none'; } catch (e) { }
+                    }
+                });
+
+                if (btnSubmit) {
+                    btnSubmit.addEventListener('click', async () => {
+                        const shortName = document.getElementById('task-short').value.trim();
+                        const title = document.getElementById('task-title').value.trim();
+                        const assignee = document.getElementById('task-assignee').value;
+                        const desc = document.getElementById('task-desc').value.trim();
+                        const statusInput = document.getElementById('task-status').value || 'todo';
+                        const priority = document.getElementById('task-priority').value || 'medium';
+
+                        if (!shortName || !title) return alert('업무명과 제목은 필수입니다.');
+
+                        const payload = {
+                            shortName,
+                            title,
+                            assignee: assignee || null,
+                            description: desc,
+                            // 초기 상태는 무조건 'todo'
+                            status: 'todo',
+                            priority,
+                            projectId: id
+                        };
+
+                        btnSubmit.disabled = true;
+                        btnSubmit.textContent = '생성 중...';
+
+                        try {
+                            // If there is no project id, skip network call and create local task
+                            if (!id) {
+                                console.warn('프로젝트 ID 없음: 서버에 POST하지 않고 로컬에 임시 생성합니다.');
+                                const fakeId = 'local-' + Date.now();
+                                const task = { id: fakeId, shortName: shortName, title, assignee: assignee ? { id: assignee, name: findParticipantName(assignee) } : null, description: desc, status: 'todo', priority, projectId: null };
+                                appendTaskToStorage(task);
+                                try { if (typeof modal.close === 'function') modal.close(); else modal.style.display = 'none'; } catch (e) { }
+                                alert('프로젝트 ID가 없어 서버에 저장하지 않고 로컬에 임시 저장했습니다.');
+                            } else {
+                                const res = await fetch(`/api/projects/${encodeURIComponent(id)}/tasks`, {
+                                    method: 'POST',
+                                    headers: { 'Content-Type': 'application/json' },
+                                    body: JSON.stringify(payload)
+                                });
+
+                                if (!res.ok) {
+                                    const text = await res.text();
+                                    throw new Error(text || '작업 생성 실패');
+                                }
+
+                                const created = await res.json();
+                                const task = created && created.data ? created.data : created;
+                                appendTaskToStorage(task);
+                                try { if (typeof modal.close === 'function') modal.close(); else modal.style.display = 'none'; } catch (e) { }
+                                alert('작업이 성공적으로 생성되었습니다.');
+                            }
+                        } catch (err) {
+                            console.warn('백엔드 호출 실패, 클라이언트에서 임시 생성:', err);
+                            // fallback: still create a local task if network failed
+                            const fakeId = 'local-' + Date.now();
+                            const task = { id: fakeId, shortName: shortName, title, assignee: assignee ? { id: assignee, name: findParticipantName(assignee) } : null, description: desc, status: 'todo', priority, projectId: id || null };
+                            appendTaskToStorage(task);
+                            try { if (typeof modal.close === 'function') modal.close(); else modal.style.display = 'none'; } catch (e) { }
+                            alert('서버에 연결할 수 없어 로컬에 임시 저장했습니다.');
+                        } finally {
+                            try { btnSubmit.disabled = false; btnSubmit.textContent = '생성'; } catch (e) { }
+                        }
+                    });
+                }
+
+                // 포커스 세팅: dialog의 showModal() 호출 직후에 포커스를 이동시킵니다.
+                // 일부 브라우저는 open 이벤트가 없으므로 showModal 직후 직접 포커스합니다 (아래에 호출부에서 처리).
+
+                // mark initialized
+                modal.dataset._initialized = '1';
+            }
+
+            function findParticipantName(id) {
+                const m = participantsCache.find(x => (x.id == id || String(x.id) === String(id)));
+                return m ? m.name : id;
+            }
+
+            // 컬럼 요소와 작업 보관함 함수는 fetch 바깥에 둡니다 (id가 없어도 모달/보관함 기능 사용 가능)
+            const colTodo = document.getElementById('col-todo');
+            const colInprogress = document.getElementById('col-inprogress');
+            const colDone = document.getElementById('col-done');
+
+            function clearCols() {
+                if (colTodo) colTodo.innerHTML = '';
+                if (colInprogress) colInprogress.innerHTML = '';
+                if (colDone) colDone.innerHTML = '';
+            }
+
+            function makeTaskCard(t) {
+                const card = document.createElement('div');
+                card.className = 'task-card glass-card';
+                card.innerHTML = `
+                            <strong class="task-title">${t.title || '제목 없음'}</strong>
+                            <div class="task-meta">${t.assignee ? (t.assignee.name || t.assignee) : '담당자 없음'} · ${t.dueDate ? formatDate(t.dueDate) : '-'}</div>
+                            <div class="task-desc">${t.description || ''}</div>
+                        `;
+                // make server-provided tasks draggable and identifiable
+                if (t && t.id) {
+                    card.dataset.taskId = t.id;
+                    card.draggable = true;
+                    // remember origin container id so we can revert if needed
+                    card.dataset.origin = card.parentElement ? card.parentElement.id || '' : '';
+                    card.addEventListener('dragstart', (ev) => {
+                        try { ev.dataTransfer.setData('text/plain', JSON.stringify({ taskId: t.id })); } catch (e) { }
+                        ev.dataTransfer.effectAllowed = 'move';
+                        // reinforce origin at drag start (in case DOM moved earlier)
+                        card.dataset.origin = card.parentElement ? card.parentElement.id || '' : '';
+                    });
+                    // on dragend, if dropped outside allowed containers, move back to storage
+                    card.addEventListener('dragend', (ev) => {
+                        try {
+                            const storageElLocal = document.getElementById('taskStorage');
+                            const allowed = isAllowedDropTarget(card.parentElement);
+                            if (!allowed && storageElLocal) storageElLocal.appendChild(card);
+                        } catch (e) { }
+                    });
+                }
+                return card;
+            }
+
+            function appendTaskToStorage(task) {
+                const storage = document.getElementById('taskStorage');
+                if (!storage) return;
+                const card = document.createElement('div');
+                card.className = 'task-storage-card';
+                card.draggable = true;
+                card.dataset.taskId = task.id;
+                card.dataset.origin = storage.id || '';
+                card.innerHTML = `<strong>${task.title || task.shortName}</strong><div class="storage-meta">${task.assignee ? (task.assignee.name || task.assignee) : '담당자 없음'}</div>`;
+
+                card.addEventListener('dragstart', (ev) => {
+                    try { ev.dataTransfer.setData('text/plain', JSON.stringify({ taskId: task.id })); } catch (e) { }
+                    ev.dataTransfer.effectAllowed = 'move';
+                });
+
+                storage.appendChild(card);
+            }
+
+            // Helper: 허용된 드롭 대상인지 검사 (워크플로우 컬럼 또는 작업 보관함)
+            function isAllowedDropTarget(node) {
+                if (!node) return false;
+                const allowedIds = ['col-todo', 'col-inprogress', 'col-done', 'taskStorage'];
+                let cur = node;
+                while (cur) {
+                    if (cur.id && allowedIds.includes(cur.id)) return true;
+                    // allow the whole workflow container as a drop target (when individual columns are not present)
+                    if (cur.classList && cur.classList.contains('workflow-columns')) return true;
+                    cur = cur.parentElement;
+                }
+                return false;
+            }
+
+            // 전역 드롭을 차단: 허용된 대상이 아니면 drop을 무시(복귀 처리 포함)
+            document.addEventListener('drop', (ev) => {
+                try {
+                    const tgt = ev.target;
+                    try { console.log('[DND] document drop', { target: tgt, allowed: isAllowedDropTarget(tgt), dataText: ev.dataTransfer && ev.dataTransfer.getData ? ev.dataTransfer.getData('text/plain') : null }); } catch (e) { }
+                    if (!isAllowedDropTarget(tgt)) {
+                        ev.preventDefault();
+                        ev.stopPropagation();
+                        // 시각적 피드백: 선택된 카드가 있으면 보관함으로 복귀
+                        let data = null;
+                        try { data = JSON.parse(ev.dataTransfer.getData('text/plain')); } catch (e) { }
+                        if (data && data.taskId) {
+                            const card = document.querySelector(`[data-task-id="${data.taskId}"]`);
+                            const storageElLocal = document.getElementById('taskStorage');
+                            if (card && storageElLocal) storageElLocal.appendChild(card);
+                        }
+                    }
+                } catch (e) { }
+            });
+
+            // 문서 레벨 dragover는 허용 대상에 대해서만 preventDefault 하도록 함
+            document.addEventListener('dragover', (ev) => {
+                try {
+                    if (isAllowedDropTarget(ev.target)) ev.preventDefault();
+                } catch (e) { }
+            });
+
+            // 워크플로우 전체 컨테이너가 드롭 대상일 때 실제로 카드를 추가하도록 처리
+            const workflowContainer = document.querySelector('.workflow-columns');
+            if (workflowContainer) {
+                workflowContainer.addEventListener('dragover', (ev) => { ev.preventDefault(); try { ev.dataTransfer.dropEffect = 'move'; } catch (e) { } workflowContainer.style.background = 'rgba(255,255,255,0.015)'; });
+                workflowContainer.addEventListener('dragleave', () => { workflowContainer.style.background = 'transparent'; });
+                workflowContainer.addEventListener('drop', async (ev) => {
+                    ev.preventDefault();
+                    workflowContainer.style.background = 'transparent';
+                    try { console.log('[DND] drop on workflow-container', { target: ev.target, dataText: ev.dataTransfer && ev.dataTransfer.getData ? ev.dataTransfer.getData('text/plain') : null }); } catch (e) { }
+                    let data = null;
+                    try { data = JSON.parse(ev.dataTransfer.getData('text/plain')); } catch (e) { return; }
+                    if (!data || !data.taskId) return;
+                    const taskId = data.taskId;
+
+                    const card = document.querySelector(`[data-task-id="${taskId}"]`);
+                    if (card) {
+                        workflowContainer.appendChild(card);
+                    }
+
+                    // 기본 상태는 'todo'로 설정 (컬럼 정보가 없으므로)
+                    if (id) {
+                        try {
+                            await fetch(`/api/projects/${encodeURIComponent(id)}/tasks/${encodeURIComponent(taskId)}`, {
+                                method: 'PATCH',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({ status: 'todo' })
+                            });
+                        } catch (err) {
+                            console.warn('상태 업데이트 실패 (서버 연동 없음):', err);
+                        }
+                    }
+                });
+            }
+
+            // 드래그 대상 컬럼들에 drop 허용 (항상 설정)
+            [colTodo, colInprogress, colDone].forEach(col => {
+                if (!col) return;
+                col.addEventListener('dragover', (ev) => { ev.preventDefault(); try { ev.dataTransfer.dropEffect = 'move'; } catch (e) { }; col.style.background = 'rgba(255,255,255,0.015)'; });
+                col.addEventListener('dragleave', () => { col.style.background = 'transparent'; });
+                col.addEventListener('drop', async (ev) => {
+                    ev.preventDefault();
+                    col.style.background = 'transparent';
+                    try { console.log('[DND] drop on column', { columnId: col.id, target: ev.target, dataText: ev.dataTransfer && ev.dataTransfer.getData ? ev.dataTransfer.getData('text/plain') : null }); } catch (e) { }
+                    let data = null;
+                    try { data = JSON.parse(ev.dataTransfer.getData('text/plain')); } catch (e) { return; }
+                    if (!data || !data.taskId) return;
+                    const taskId = data.taskId;
+
+                    // locate the card anywhere in the document
+                    const card = document.querySelector(`[data-task-id="${taskId}"]`);
+                    if (card) {
+                        // move card into column
+                        col.appendChild(card);
+                    }
+
+                    // determine new status by column
+                    let newStatus = 'todo';
+                    if (col.id === 'col-inprogress') newStatus = 'inprogress';
+                    else if (col.id === 'col-done') newStatus = 'done';
+
+                    // send update to backend if possible
+                    if (id) {
+                        try {
+                            await fetch(`/api/projects/${encodeURIComponent(id)}/tasks/${encodeURIComponent(taskId)}`, {
+                                method: 'PATCH',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({ status: newStatus })
+                            });
+                        } catch (err) {
+                            console.warn('상태 업데이트 실패 (서버 연동 없음):', err);
+                        }
+                    }
+                });
+            });
+
+            // allow dropping cards back into the storage area
+            const storageEl = document.getElementById('taskStorage');
+            if (storageEl) {
+                storageEl.addEventListener('dragover', (ev) => { ev.preventDefault(); try { ev.dataTransfer.dropEffect = 'move'; } catch (e) { }; storageEl.style.background = 'rgba(255,255,255,0.02)'; });
+                storageEl.addEventListener('dragleave', () => { storageEl.style.background = 'transparent'; });
+                storageEl.addEventListener('drop', async (ev) => {
+                    ev.preventDefault();
+                    storageEl.style.background = 'transparent';
+                    try { console.log('[DND] drop on storage', { target: ev.target, dataText: ev.dataTransfer && ev.dataTransfer.getData ? ev.dataTransfer.getData('text/plain') : null }); } catch (e) { }
+                    let data = null;
+                    try { data = JSON.parse(ev.dataTransfer.getData('text/plain')); } catch (e) { return; }
+                    if (!data || !data.taskId) return;
+                    const taskId = data.taskId;
+
+                    // find the card anywhere
+                    const card = document.querySelector(`[data-task-id="${taskId}"]`);
+                    if (card) {
+                        storageEl.appendChild(card);
+                    }
+
+                    // When moved back to storage, set status to 'todo' (or clear status)
+                    if (id) {
+                        try {
+                            await fetch(`/api/projects/${encodeURIComponent(id)}/tasks/${encodeURIComponent(taskId)}`, {
+                                method: 'PATCH',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({ status: 'todo' })
+                            });
+                        } catch (err) {
+                            console.warn('상태 업데이트 실패 (서버 연동 없음):', err);
+                        }
+                    }
+                });
+            }
+
+
+
+            // 실제 환경에서는 아래 fetch URL을 백엔드 엔드포인트로 변경하세요.
+            if (!skipFetch) {
+                fetch(`/api/projects/${encodeURIComponent(id)}`)
+                    .then(async (res) => {
+                        if (!res.ok) {
+                            const text = await res.text();
+                            throw new Error(text || '서버 오류');
+                        }
+                        return res.json();
+                    })
+                    .then(async (payload) => {
+                        const p = payload && payload.data ? payload.data : payload;
+                        elName.textContent = p.projectName || '-';
+                        elId.textContent = p.projectId || id;
+                        elCreated.textContent = formatDate(p.createdAt);
+                        elDue.textContent = formatDate(p.dueDate);
+                        elDesc.textContent = p.description || '-';
+
+                        elList.innerHTML = '';
+                        if (Array.isArray(p.participants) && p.participants.length) {
+                            p.participants.forEach(m => {
+                                const li = document.createElement('li');
+                                li.textContent = `${m.name} (${m.role || '역할 미정'})`;
+                                elList.appendChild(li);
+                            });
+                            // 캐시에 참여자 정보 저장(모달에서 사용)
+                            participantsCache = p.participants.map(x => ({ id: x.id, name: x.name, role: x.role }));
+                        } else {
+                            elList.innerHTML = '<li>참여자가 없습니다.</li>';
+                        }
+
+                        // 렌더링: tasks가 있으면 컬럼에 붙입니다
+                        // if (Array.isArray(p.tasks) && p.tasks.length) {
+                        //     clearCols();
+                        //     const groups = { todo: [], inprogress: [], done: [] };
+                        //     p.tasks.forEach(t => {
+                        //         const s = (t.status || 'todo').toString().toLowerCase();
+                        //         if (s.includes('progress') || s === 'inprogress') groups.inprogress.push(t);
+                        //         else if (s === 'done' || s === 'completed' || s === 'complete') groups.done.push(t);
+                        //         else groups.todo.push(t);
+                        //     });
+
+                        //     if (groups.todo.length) groups.todo.forEach(t => colTodo.appendChild(makeTaskCard(t)));
+                        //     else if (colTodo) colTodo.innerHTML = '<div class="empty">할 일이 없습니다.</div>';
+
+                        //     if (groups.inprogress.length) groups.inprogress.forEach(t => colInprogress.appendChild(makeTaskCard(t)));
+                        //     else if (colInprogress) colInprogress.innerHTML = '<div class="empty">진행 중인 업무가 없습니다.</div>';
+
+                        //     if (groups.done.length) groups.done.forEach(t => colDone.appendChild(makeTaskCard(t)));
+                        //     else if (colDone) colDone.innerHTML = '<div class="empty">완료된 업무가 없습니다.</div>';
+                        // } else {
+                        //     if (colTodo) colTodo.innerHTML = '<div class="empty">업무 정보가 없습니다.</div>';
+                        //     if (colInprogress) colInprogress.innerHTML = '<div class="empty">업무 정보가 없습니다.</div>';
+                        //     if (colDone) colDone.innerHTML = '<div class="empty">업무 정보가 없습니다.</div>';
+                        // }
+                        const taskResponse = await fetch(`/api/projects/${id}/tasks`);
+                        const tasks = await taskResponse.json();
+
+                        clearCols();
+
+                        tasks.forEach(task => {
+                            const card = makeTaskCard({
+                                id: task.taskId,
+                                title: task.title,
+                                description: task.description,
+                                status: task.status
+                            });
+                            if (task.status === 'TODO') {
+                                if (colTodo) { colTodo.appendChild(card); }
+                            }
+                            else if (task.status === 'IN_PROGRESS') {
+                                if (colInprogress) { colInprogress.appendChild(card); }
+                            }
+                            else if (task.status === 'DONE') {
+                                if (colDone) { colDone.appendChild(card); }
+                            }
+                        });
+                    })
+                    .catch((err) => {
+                        elName.textContent = '프로젝트를 불러오지 못했습니다.';
+                        elDesc.textContent = err.message || String(err);
+                        elList.innerHTML = '';
+                    });
+            } else {
+                // id가 없을 때는 컬럼과 보관함에 안내 문구 표시
+                if (colTodo) colTodo.innerHTML = '<div class="empty">업무 정보가 없습니다.</div>';
+                if (colInprogress) colInprogress.innerHTML = '<div class="empty">업무 정보가 없습니다.</div>';
+                if (colDone) colDone.innerHTML = '<div class="empty">업무 정보가 없습니다.</div>';
+            }
+        })();
+    </script>
+</body>
+
+</html>

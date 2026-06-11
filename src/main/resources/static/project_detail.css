@@ -1,0 +1,299 @@
+:root {
+    --card-bg: rgba(255, 255, 255, 0.03);
+}
+
+.brand {
+    cursor: pointer;
+}
+
+.sun-icon {
+    display: none;
+}
+
+.profile-pic {
+    cursor: pointer;
+}
+
+.meta-actions {
+    margin-top: 1rem;
+}
+
+.workflow-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+}
+
+.workflow-header h4 {
+    margin: 0;
+}
+
+.btn-create {
+    height: 30px;
+    width: 90px;
+    background: var(--primary-color);
+    border: none;
+    color: white;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    &:hover {
+        background-color: rgb(136, 69, 236);
+    }
+}
+
+.workflow-columns {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    min-height: 150px;
+}
+
+.workflow-column {
+    flex: 1;
+}
+
+.workflow-column h5 {
+    margin-bottom: 0.5rem;
+}
+
+#taskStorage {
+    min-height: 80px;
+    padding-top: 0.5rem;
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.storage-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+/* Modal */
+.modal-overlay {
+    /*display: none;*/
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+
+    margin: 0;
+    padding: 0;
+    border: none;
+    max-width: none;
+    min-width: none;
+
+    background: rgba(0, 0, 0, 0.4);
+    align-items: center;
+    justify-content: center;
+    z-index: 1200;
+}
+
+.modal-overlay:not([open]) {
+    display: none;
+}
+
+.modal-overlay.show {
+    display: flex;
+}
+
+/* Ensure native <dialog> elements become visible when opened */
+.modal-overlay[open] {
+    display: flex;
+}
+
+/* Light mode overrides for modal (when document.documentElement has .light-mode) */
+.light-mode .modal-overlay {
+    /* Lighter overlay for light theme */
+    background: rgba(255, 255, 255, 0.7);
+}
+.light-mode .modal-overlay[open] {
+    background: rgba(255, 255, 255, 0.7);
+}
+.light-mode .modal-content {
+    background: #ffffff;
+    color: #111827; /* dark text */
+    border: 1px solid rgba(0,0,0,0.08);
+    box-shadow: 0 8px 24px rgba(16,24,40,0.06);
+}
+.light-mode .modal-content input,
+.light-mode .modal-content textarea,
+.light-mode .modal-content select {
+    background: #ffffff;
+    color: #111827;
+    border: 1px solid rgba(0,0,0,0.12);
+}
+.light-mode .modal-actions .btn-cancel {
+    background: transparent;
+    border: 1px solid rgba(0,0,0,0.08);
+    color: #111827;
+}
+.light-mode .btn-submit {
+    background: var(--primary-color);
+    color: #fff;
+}
+
+/* Ensure dialog.modal-overlay fully covers the viewport when opened
+   and provide a backdrop that fills the screen. Also make modal-content
+   responsive and scrollable on small screens. */
+dialog.modal-overlay {
+    border: none;
+    padding: 0;
+    background: transparent; /* use backdrop where supported */
+    height: 100%;
+    width: 100%;
+}
+
+dialog.modal-overlay[open] {
+    display: flex;
+    position: fixed;
+    inset: 0; /* top:0; right:0; bottom:0; left:0 */
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    margin: 0;
+    z-index: 1200;
+    
+}
+
+/* Use native backdrop where available */
+dialog.modal-overlay::backdrop {
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    padding: 0;
+}
+.light-mode dialog.modal-overlay::backdrop {
+    background: rgba(255,255,255,0.7);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.modal-content {
+    width: 100%;
+    overflow: auto;
+    box-sizing: border-box;
+}
+
+/* In case a browser doesn't support dialog::backdrop, keep existing overlay rule
+   by ensuring the dialog itself has a visible background when open. */
+dialog.modal-overlay[open].no-backdrop,
+.modal-overlay.show {
+    background: rgba(0,0,0,0.4);
+}
+
+.modal-content {
+    /* prefer responsive rules above; allow a sensible max width here */
+    
+    box-sizing: border-box;
+}
+
+.modal-content h3 {
+    margin-top: 0;
+}
+
+.modal-content input,
+.modal-content textarea,
+.modal-content select {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.input-row {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.flex-1 {
+    flex: 1;
+}
+
+.w-140 {
+    width: 140px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    
+    margin-top: 0.75rem;
+}
+
+.btn-submit {
+    background: var(--primary-color);
+}
+
+/* Task cards */
+.task-card {
+    padding: 0.6rem;
+    margin-bottom: 0.5rem;
+    background: var(--card-bg);
+}
+
+.task-card .task-title {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-weight: 600;
+}
+
+.task-card .task-meta {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.25rem;
+}
+
+.task-card .task-desc {
+    font-size: 0.9rem;
+    color: var(--text-primary);
+}
+
+.task-storage-card {
+    padding: 0.6rem;
+    min-width: 180px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 6px;
+    background: var(--card-bg);
+}
+
+.task-storage-card strong {
+    display: block;
+}
+
+.task-storage-card .storage-meta {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+/* small helpers */
+.no-margin {
+    margin: 0;
+}
+
+.empty {
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+}
+
+.top-header {
+    display: flex;
+    justify-content: right;
+    align-items: center;
+    padding: 0;
+    flex-wrap: wrap;
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 1.5rem;
+    min-width: 350px;
+    align-content: center;
+    justify-content: center;
+}

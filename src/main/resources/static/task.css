@@ -1,0 +1,161 @@
+/* Task page styles — matches global and project-detail themes */
+:root{
+    --task-gap: 1rem;
+    --meta-font-size: 0.95rem;
+}
+
+body {
+    background: var(--bg-color);
+    color: var(--text-primary);
+}
+
+.main-content {
+    padding: 2rem;
+}
+
+.page-title h2 {
+    font-size: 1.4rem;
+    margin-bottom: 0.8rem;
+    color: var(--text-primary);
+}
+
+.task-detail .glass-card{
+    max-width: 920px;
+    margin: 0 auto;
+    border-radius: 16px;
+    padding: 1.25rem;
+}
+
+.meta-row{
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.meta-row > div{
+    background: rgba(255,255,255,0.02);
+    padding: 0.45rem 0.6rem;
+    border-radius: 8px;
+    font-size: var(--meta-font-size);
+    color: var(--text-secondary);
+    border: 1px solid rgba(255,255,255,0.03);
+}
+
+.meta-row strong{
+    color: var(--text-secondary);
+    font-weight: 600;
+    margin-right: 0.35rem;
+}
+
+.description h4{
+    margin-top: 0.75rem;
+    margin-bottom: 0.25rem;
+    color: var(--text-primary);
+}
+
+.description p{
+    color: var(--text-primary);
+    line-height: 1.5;
+}
+
+#projectMembers{
+    list-style: none;
+    margin: 0.25rem 0 0.75rem 0;
+    padding: 0;
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+#projectMembers li{
+    background: rgba(255,255,255,0.02);
+    padding: 0.35rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    border: 1px solid rgba(255,255,255,0.03);
+}
+
+.meta-actions{
+    display: flex;
+    gap: 0.6rem;
+    justify-content: flex-end;
+    margin-top: 1rem;
+}
+
+.btn{
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 0.5rem 0.9rem;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    font-weight: 600;
+}
+
+.btn:hover{
+    transform: translateY(-1px);
+    background: var(--btn-hover-bg);
+}
+
+.btn-danger{
+    background: linear-gradient(90deg, rgba(255,90,95,0.12), rgba(255,60,72,0.08));
+    border: 1px solid rgba(255,60,72,0.18);
+    color: #ffd7d9;
+}
+
+.btn-danger:hover{
+    filter: brightness(1.05);
+}
+
+#backToProject{
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+}
+
+/* Modal tweaks (reuse project-detail modal look but scope for task page) */
+#modal-edit-task .modal-content{
+    max-width: 720px;
+    width: calc(100% - 40px);
+    padding: 1rem;
+}
+
+.input-group{ margin-bottom: 0.6rem; }
+.input-group label{ display:block; margin-bottom:0.25rem; color:var(--text-secondary); font-weight:600; }
+.input-group input, .input-group select, .input-group textarea{
+    width:100%; padding:0.5rem; border-radius:8px; border:1px solid rgba(255,255,255,0.06); background:var(--input-bg); color:var(--text-primary);
+}
+
+.modal-actions{ display:flex; gap:0.5rem; justify-content:flex-end; }
+
+.btn-cancel{ background: transparent; border:1px solid rgba(255,255,255,0.06); color:var(--text-primary); }
+.btn-submit{ background: var(--primary-color); border:none; color:white; padding:0.5rem 0.9rem; border-radius:8px; }
+
+/* Responsive adjustments */
+@media (max-width: 720px){
+    .meta-row{ flex-direction: column; align-items: stretch; }
+    .task-detail .glass-card{ padding: 1rem; margin: 0.5rem; }
+    .meta-actions{ justify-content: stretch; }
+}
+
+/* Light mode overrides */
+:root.light-mode #projectMembers li,
+:root.light-mode .meta-row > div,
+:root.light-mode .input-group input,
+:root.light-mode .input-group textarea,
+:root.light-mode .input-group select{
+    background: #ffffff;
+    color: #0f172a;
+    border-color: rgba(0,0,0,0.06);
+}
+
+/* small helper for labels displayed inline */
+.kv { display:inline-block; min-width:110px; color:var(--text-secondary); }

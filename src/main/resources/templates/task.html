@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskLine - 업무 상세</title>
+    <link rel="stylesheet" href="/global.css">
+    <link rel="stylesheet" href="/home.css">
+    <link rel="stylesheet" href="/project_detail.css">
+    <link rel="stylesheet" href="/task.css">
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <div class="brand" onclick="window.location.reload();" title="새로고침">
+                <div class="logo">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path d="M2 17L12 22L22 17" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path d="M2 12L12 17L22 12" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <h1>TaskLine</h1>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="/index" class="nav-item active">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    대시보드
+                </a>
+                <a href="/projects" class="nav-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    프로젝트
+                </a>
+                <!-- '자동화 파이프라인' and '리포트' removed per request -->
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="logout-btn" id="logout-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    로그아웃
+                </button>
+            </div>
+        </aside>
+        <main class="main-content">
+            <div class="page-title">
+                <h2>업무 상세</h2>
+            </div>
+
+            <section class="task-detail">
+                <div class="glass-card">
+                    <h3 id="taskShort">업무명 로딩 중...</h3>
+                    <div class="meta-row">
+                        <div><strong>프로젝트 ID:</strong> <span id="taskProjectId">-</span></div>
+                        <div><strong>업무 ID:</strong> <span id="taskId">-</span></div>
+                        <div><strong>상태:</strong> <span id="taskStatus">-</span></div>
+                        <div><strong>우선순위:</strong> <span id="taskPriority">-</span></div>
+                    </div>
+
+                    <article class="description">
+                        <h4>제목</h4>
+                        <p id="taskTitle">로딩 중...</p>
+                        <h4>담당자</h4>
+                        <p id="taskAssignee">-</p>
+                        <h4>프로젝트 멤버</h4>
+                        <ul id="projectMembers"></ul>
+                        <h4>설명</h4>
+                        <p id="taskDesc">-</p>
+                    </article>
+
+                    <div class="meta-actions">
+                        <button id="btn-edit-task" class="btn">수정</button>
+                        <button id="btn-delete-task" class="btn btn-danger">삭제</button>
+                        <a id="backToProject" class="btn" href="#">프로젝트로 돌아가기</a>
+                    </div>
+                </div>
+            </section>
+
+            <dialog id="modal-edit-task" class="modal-overlay" role="dialog" aria-modal="true">
+                <div class="modal-content glass-card" role="document">
+                    <h3>업무 수정</h3>
+                    <div class="input-group">
+                        <label>업무명 (short)</label>
+                        <input id="edit-short" type="text">
+                    </div>
+                    <div class="input-group">
+                        <label>제목</label>
+                        <input id="edit-title" type="text">
+                    </div>
+                    <div class="input-group">
+                        <label>담당자</label>
+                        <select id="edit-assignee"><option value="">담당자 선택</option></select>
+                    </div>
+                    <div class="input-group">
+                        <label>상태</label>
+                        <select id="edit-status"><option value="todo">todo</option><option value="inprogress">inprogress</option><option value="done">done</option></select>
+                    </div>
+                    <div class="input-group">
+                        <label>우선순위</label>
+                        <select id="edit-priority"><option value="low">low</option><option value="medium">medium</option><option value="high">high</option></select>
+                    </div>
+                    <div class="input-group">
+                        <label>설명</label>
+                        <textarea id="edit-desc" rows="4"></textarea>
+                    </div>
+                    <div class="modal-actions">
+                        <button id="btn-cancel-edit" class="btn-cancel">취소</button>
+                        <button id="btn-submit-edit" class="btn-submit">저장</button>
+                    </div>
+                </div>
+            </dialog>
+
+        </main>
+    </div>
+
+<script>
+(function(){
+    const qs = new URLSearchParams(window.location.search);
+    const projectId = qs.get('projectId') || qs.get('pid') || qs.get('p');
+    const taskId = qs.get('taskId') || qs.get('id') || qs.get('t');
+
+    const elShort = document.getElementById('taskShort');
+    const elProjectId = document.getElementById('taskProjectId');
+    const elTaskId = document.getElementById('taskId');
+    const elStatus = document.getElementById('taskStatus');
+    const elPriority = document.getElementById('taskPriority');
+    const elTitle = document.getElementById('taskTitle');
+    const elAssignee = document.getElementById('taskAssignee');
+    const elDesc = document.getElementById('taskDesc');
+    const elMembers = document.getElementById('projectMembers');
+    const backLink = document.getElementById('backToProject');
+
+    const editModal = document.getElementById('modal-edit-task');
+    const btnEdit = document.getElementById('btn-edit-task');
+    const btnDelete = document.getElementById('btn-delete-task');
+
+    function showError(msg){ alert(msg); }
+
+    function formatDate(iso){ if(!iso) return '-'; try{return new Date(iso).toLocaleString();}catch(e){return iso;} }
+
+    if(!projectId || !taskId){
+        elShort.textContent = '프로젝트 ID 또는 업무 ID가 URL에 없습니다.';
+        elProjectId.textContent = projectId || '-';
+        elTaskId.textContent = taskId || '-';
+        return;
+    }
+
+    backLink.href = `/project_detail.html?id=${encodeURIComponent(projectId)}`;
+
+    async function fetchTask(){
+        try{
+            // 우선 개별 task 엔드포인트 시도
+            const res = await fetch(`/api/projects/${encodeURIComponent(projectId)}/tasks/${encodeURIComponent(taskId)}`);
+            if(res.ok){
+                const payload = await res.json();
+                const t = payload && payload.data ? payload.data : payload;
+                renderTask(t);
+                return;
+            }
+            // fallback: 프로젝트 전체를 가져와 tasks에서 찾기
+            const pres = await fetch(`/api/projects/${encodeURIComponent(projectId)}`);
+            if(!pres.ok) throw new Error('프로젝트를 불러오지 못했습니다.');
+            const ppayload = await pres.json();
+            const p = ppayload && ppayload.data ? ppayload.data : ppayload;
+            if(Array.isArray(p.tasks)){
+                const t = p.tasks.find(x=>String(x.id)===String(taskId));
+                if(t){ renderTask(t); participantsCache = p.participants || []; renderParticipants(participantsCache); return; }
+            }
+            throw new Error('업무를 찾을 수 없습니다.');
+        }catch(err){
+            console.error(err);
+            showError('업무를 불러오지 못했습니다: '+(err.message||err));
+        }
+    }
+
+    let participantsCache = [];
+    function renderParticipants(list){
+        elMembers.innerHTML = '';
+        if(!Array.isArray(list)||!list.length){ elMembers.innerHTML = '<li>멤버 정보 없음</li>'; return; }
+        list.forEach(m=>{ const li=document.createElement('li'); li.textContent = `${m.name} (${m.role||'역할 미정'})`; elMembers.appendChild(li); });
+    }
+
+    function renderTask(t){
+        elShort.textContent = t.shortName || '-';
+        elProjectId.textContent = t.projectId || projectId;
+        elTaskId.textContent = t.id || taskId;
+        elStatus.textContent = t.status || '-';
+        elPriority.textContent = t.priority || '-';
+        elTitle.textContent = t.title || '-';
+        elAssignee.textContent = t.assignee ? (t.assignee.name || t.assignee) : '-';
+        elDesc.textContent = t.description || '-';
+        // participants if present
+        if(Array.isArray(t.projectMembers) && t.projectMembers.length){ participantsCache = t.projectMembers; renderParticipants(participantsCache); }
+    }
+
+    // Edit modal setup
+    function setupEditModal(task){
+        if(!editModal) return;
+        if(editModal.dataset._init) return;
+        const inputShort = document.getElementById('edit-short');
+        const inputTitle = document.getElementById('edit-title');
+        const selAssignee = document.getElementById('edit-assignee');
+        const selStatus = document.getElementById('edit-status');
+        const selPriority = document.getElementById('edit-priority');
+        const taDesc = document.getElementById('edit-desc');
+        const btnCancel = document.getElementById('btn-cancel-edit');
+        const btnSubmit = document.getElementById('btn-submit-edit');
+
+        function populateAssignees(){
+            selAssignee.innerHTML = '<option value="">담당자 없음</option>';
+            participantsCache.forEach(m=>{ const o=document.createElement('option'); o.value=m.id; o.textContent = m.name + (m.role?` (${m.role})`: ''); selAssignee.appendChild(o); });
+        }
+
+        btnCancel.addEventListener('click', ()=>{ try{ if(typeof editModal.close==='function') editModal.close(); else editModal.style.display='none'; }catch(e){} });
+
+        btnSubmit.addEventListener('click', async ()=>{
+            const payload = {
+                shortName: inputShort.value.trim(),
+                title: inputTitle.value.trim(),
+                assignee: selAssignee.value||null,
+                description: taDesc.value.trim(),
+                status: selStatus.value,
+                priority: selPriority.value
+            };
+            btnSubmit.disabled = true; btnSubmit.textContent = '저장 중...';
+            try{
+                const res = await fetch(`/api/projects/${encodeURIComponent(projectId)}/tasks/${encodeURIComponent(taskId)}`, {
+                    method: 'PATCH', headers: {'Content-Type':'application/json'}, body: JSON.stringify(payload)
+                });
+                if(!res.ok){ const text = await res.text(); throw new Error(text||'수정 실패'); }
+                const updated = await res.json();
+                const t = updated && updated.data ? updated.data : updated;
+                renderTask(t);
+                try{ if(typeof editModal.close==='function') editModal.close(); else editModal.style.display='none'; }catch(e){}
+                alert('업무가 수정되었습니다.');
+            }catch(err){ console.error(err); alert('수정 중 오류: '+(err.message||err)); }
+            finally{ btnSubmit.disabled=false; btnSubmit.textContent='저장'; }
+        });
+
+        // initialize values when opening
+        btnEdit.addEventListener('click', ()=>{
+            inputShort.value = task.shortName || '';
+            inputTitle.value = task.title || '';
+            taDesc.value = task.description || '';
+            selStatus.value = task.status || 'todo';
+            selPriority.value = task.priority || 'medium';
+            populateAssignees();
+            if(task.assignee) selAssignee.value = task.assignee.id || task.assignee || '';
+            try{ if(typeof editModal.showModal==='function') { editModal.showModal(); const first=inputShort; if(first) first.focus(); } else { editModal.style.display='flex'; } }catch(e){ editModal.style.display='flex'; }
+        });
+
+        editModal.dataset._init = '1';
+    }
+
+    // delete handler
+    if(btnDelete){
+        btnDelete.addEventListener('click', async ()=>{
+            if(!confirm('이 작업을 삭제하시겠습니까?')) return;
+            try{
+                const res = await fetch(`/api/projects/${encodeURIComponent(projectId)}/tasks/${encodeURIComponent(taskId)}`, { method: 'DELETE' });
+                if(!res.ok){ const text = await res.text(); throw new Error(text||'삭제 실패'); }
+                alert('작업이 삭제되었습니다.');
+                window.location.href = `/project_detail.html?id=${encodeURIComponent(projectId)}`;
+            }catch(err){ console.error(err); alert('삭제 중 오류: '+(err.message||err)); }
+        });
+    }
+
+    // initial load: fetch task and participants
+    (async function init(){
+        try{
+            // try to fetch project first to populate participants list
+            const pres = await fetch(`/api/projects/${encodeURIComponent(projectId)}`);
+            if(pres.ok){
+                const pp = await pres.json();
+                const p = pp && pp.data ? pp.data : pp;
+                participantsCache = p.participants || [];
+                renderParticipants(participantsCache);
+            }
+        }catch(e){}
+
+        // fetch task
+        await fetchTask();
+
+        // after task loaded, setup edit modal with last known task data
+        // we attempt to get task data from rendered fields by constructing an object
+        const currentTask = {
+            id: taskId,
+            shortName: document.getElementById('taskShort').textContent,
+            title: document.getElementById('taskTitle').textContent,
+            description: document.getElementById('taskDesc').textContent,
+            assignee: document.getElementById('taskAssignee').textContent,
+            status: document.getElementById('taskStatus').textContent,
+            priority: document.getElementById('taskPriority').textContent
+        };
+        setupEditModal(currentTask);
+    })();
+})();
+</script>
+</body>
+</html>
